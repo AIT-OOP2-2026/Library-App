@@ -17,8 +17,9 @@
         <thead>
             <tr>
                 <th>&nbsp;</th>
-                <th>製品名</th>
-                <th>価格</th>
+                <th>書籍名</th>
+                <th>JANコード</th>
+                <th>ジャンル</th>
             </tr>
         </thead>
         <tbody>
@@ -26,7 +27,8 @@
             <tr>
                 <td><a href="{{ url_for('product.edit', product_id=product.id) }}">編集</a></td>
                 <td>{{ product.name }}</td>
-                <td>{{ product.price }}</td>
+                <td>{{ product.jan_code }}</td>
+                <td>{{ product.genre }}</td>
             </tr>
             {% endfor %}
         </tbody>
