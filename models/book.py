@@ -3,7 +3,7 @@ from .db import db
 
 class Book(Model):
     book_name = CharField()
-    jan_code = DecimalField()
+    book_id = DecimalField()
     genre = CharField()
 
     class Meta:

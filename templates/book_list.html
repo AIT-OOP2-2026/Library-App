@@ -18,16 +18,16 @@
             <tr>
                 <th>&nbsp;</th>
                 <th>書籍名</th>
-                <th>JANコード</th>
+                <th>書籍ID</th>
                 <th>ジャンル</th>
             </tr>
         </thead>
         <tbody>
             {% for book in items %}
             <tr>
-                <td><a href="{{ url_for('book.edit', jan_code=book.jan_code) }}">編集</a></td>
+                <td><a href="{{ url_for('book.edit', book_id=book.book_id) }}">編集</a></td>
                 <td>{{ book.book_name }}</td>
-                <td>{{ book.jan_code }}</td>
+                <td>{{ book.book_id }}</td>
                 <td>{{ book.genre }}</td>
             </tr>
             {% endfor %}
