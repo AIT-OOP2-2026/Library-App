@@ -19,10 +19,9 @@ def add():
     
     if request.method == 'POST':
         user_id = request.form['user_id']
-        book_id = request.form['book_id']
         name = request.form['name']
         age = request.form['age']
-        User.create(user_id=user_id, book_id=book_id, name=name, age=age)
+        User.create(user_id=user_id, name=name, age=age)
         return redirect(url_for('user.list'))
     
     return render_template('user_add.html')
@@ -36,7 +35,6 @@ def edit(user_id):
 
     if request.method == 'POST':
         user.user_id = request.form['user_id']
-        user.book_id = request.form['book_id']
         user.name = request.form['name']
         user.age = request.form['age']
         user.save()
