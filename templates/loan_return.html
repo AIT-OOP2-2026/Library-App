@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>貸出・返却管理</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+</head>
+<body>
+    <h1>貸出・返却管理</h1>
+    <ul class="breadcrumb">
+        <li><a href="{{ url_for('index') }}">HOME</a></li>
+        <li>貸出・返却管理</li>
+    </ul>
+
+    <!-- メッセージ表示（エラーや完了通知用） -->
+    {% if message %}
+        <p><strong>{{ message }}</strong></p>
+    {% endif %}
+
+    <form action="{{ url_for('loan_return.manage') }}" method="post">
+        <label>ユーザID:
+            <select name="user_id" required>
+                {% for user in users %}
+                    <option value="{{ user.user_id }}">{{ user.user_id }}（{{ user.name }}）</option>
+                {% endfor %}
+            </select>
+        </label><br>
+
+        <label>ID（書籍ID）:
+            <select name="book_id" required>
+                {% for product in products %}
+                    <option value="{{ product.id }}">{{ product.id }}（{{ product.name }}）</option>
+                {% endfor %}
+            </select>
+        </label><br>
+
+        <label>貸出返却:
+            <input type="radio" name="action" value="loan" checked> 貸出
+            <input type="radio" name="action" value="return"> 返却
+        </label><br>
+
+        <button type="submit">実行</button>
+    </form>
+
+    <hr>
+
+    <h2>現在貸出中の書籍</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>管理ID</th>
+                <th>ユーザID</th>
+                <th>書籍ID</th>
+                <th>貸出状況</th>
+                <th>貸出期間</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for loan in active_loans %}
+            <tr>
+                <td>{{ loan.id }}</td>
+                <td>{{ loan.user_id }}</td>
+                <td>{{ loan.book_id }}</td>
+                <td>{{ loan.status }}</td>
+                <td>{{ loan.loan_period }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
