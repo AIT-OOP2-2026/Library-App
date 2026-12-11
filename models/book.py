@@ -1,9 +1,8 @@
-from peewee import Model, CharField, DecimalField
+from peewee import Model, CharField
 from .db import db
 
 class Book(Model):
     book_name = CharField()
-    book_id = DecimalField()
     genre = CharField()
 
     class Meta:

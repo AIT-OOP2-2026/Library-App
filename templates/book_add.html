@@ -15,7 +15,6 @@
 
     <form action="{{ url_for('book.add') }}" method="post">
         <label>書籍名: <input type="text" name="name" required></label><br>
-        <label>書籍ID: <input type="number" step="1" name="book_id" required></label><br>
         <label>ジャンル: <input type="text" name="genre" required></label><br>
         <button type="submit">追加</button>
     </form>
