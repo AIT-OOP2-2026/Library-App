@@ -16,7 +16,32 @@ document.addEventListener('DOMContentLoaded', async () => {
     };
 
    
-    const options = {};
+    const options = {
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    stepSize: 1 // Y軸の目盛りを整数にする
+            },
+            title: {
+                display: true,
+                text: '貸出数（冊）'
+            }
+        }
+    },
+        plugins: {
+            tooltip: {
+                callbacks: {
+                    title: (items) => {
+                        return items[0].label.replace('/','-'); // ラベルをタイトルとして表示
+                    },
+                    label: (context) => {
+                        return `貸出数: ${context.parsed.y}冊`; // データ値をラベルとして表示
+                    }
+                }
+            }
+        }
+    };
 
     new Chart(ctx, {
         type: 'line',
