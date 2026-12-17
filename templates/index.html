@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -7,10 +8,11 @@
 </head>
 <body>
     <h1>貸出状況管理システム</h1>
+
     <ul>
-      <li><a href="{{ url_for('user.list') }}">ユーザー（顧客）</a></li>
-      <li><a href="{{ url_for('product.list') }}">製品</a></li>
-      <li><a href="{{ url_for('kashidashi-list.list') }}">貸出状況一覧</a></li>
+        <li><a href="{{ url_for('user.list') }}">ユーザー（利用者）</a></li>
+        <li><a href="{{ url_for('product.list') }}">製品</a></li>
+        <li><a href="{{ url_for('kashidashi-list.list') }}">貸出状況一覧</a></li>
     </ul>
 </body>
 </html>
