@@ -16,6 +16,9 @@
         <li><a href="{{ url_for('kashidashi-list.list') }}">貸出状況一覧</a></li>
         <li><a href="{{ url_for('loan_return.manage') }}">貸出・返却管理</a></li>
     </ul>
+    <div style="width: 500px; height: 300px;"><canvas id="monthlyLoansChart"></canvas></div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='stats_monthly_loans.js') }}"></script>
 </body>
 
 </html>
