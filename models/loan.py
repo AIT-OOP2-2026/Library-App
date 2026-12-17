@@ -1,3 +1,4 @@
+
 from peewee import Model, AutoField, CharField, IntegerField, BooleanField
 from .db import db
 

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>貸出状況一覧</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+</head>
+<body>
+    <h1>{{ title }}</h1>
+    <ul class="breadcrumb">
+        <li><a href="{{ url_for('index') }}">HOME</a></li>
+        <li>貸出状況一覧</li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr>
+                <th>貸出ID</th>
+                <th>ユーザーID</th>
+                <th>書籍ID</th>
+                <th>貸出状況</th>
+                <th>貸出期間</th>
+                <th>返却有無</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for loan in loans %}
+            <tr>
+                <td>{{ loan.id }}</td>
+                <td>{{ loan.user_id }}</td>
+                <td>{{ loan.book_id }}</td>
+                <td>{{ loan.status }}</td>
+                <td>{{ loan.loan_period }}</td>
+                <td>{% if loan.returned %}返却済{% else %}未返却{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
