@@ -16,7 +16,13 @@
     <form action="{{ url_for('book.edit', book_id=book.id) }}" method="post">
         <label>書籍名: <input type="text" name="name" value="{{ book.book_name }}" required></label><br>
         <p>書籍ID: {{ book.id }}</p> 
-        <label>ジャンル: <input type="text" name="genre" value="{{ book.genre }}" required></label><br>
+        <label>ジャンル: 
+            <select name="genre" required>
+                {% for genre in genres %}
+                    <option value="{{ genre }}" {% if book.genre == genre %}selected{% endif %}>{{ genre }}</option>
+                {% endfor %}
+            </select>
+        </label><br>
         <button type="submit">保存</button>
     </form>
 </body>

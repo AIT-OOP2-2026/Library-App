@@ -4,6 +4,18 @@ from models import Book
 # Blueprintの作成
 book_bp = Blueprint('book', __name__, url_prefix='/books')
 
+# あらかじめ用意するカテゴリ（ジャンル）
+GENRES = [
+    '文学・小説',
+    'ビジネス・経済',
+    '技術・コンピュータ',
+    '人文・思想',
+    '歴史・地理',
+    '芸術・エンタメ',
+    '実用・暮らし',
+    'その他',
+]
+
 
 @book_bp.route('/')
 def list():
@@ -13,15 +25,17 @@ def list():
 
 @book_bp.route('/add', methods=['GET', 'POST'])
 def add():
-    
     # POSTで送られてきたデータは登録
     if request.method == 'POST':
         name = request.form['name']
         genre = request.form['genre']
+        if genre not in GENRES:
+            return redirect(url_for('book.add'))
+
         Book.create(book_name=name, genre=genre)
         return redirect(url_for('book.list'))
-    
-    return render_template('book_add.html')
+
+    return render_template('book_add.html', genres=GENRES)
 
 
 @book_bp.route('/edit/<int:book_id>', methods=['GET', 'POST'])
@@ -31,9 +45,13 @@ def edit(book_id):
         return redirect(url_for('book.list'))
 
     if request.method == 'POST':
+        genre = request.form['genre']
+        if genre not in GENRES:
+            return redirect(url_for('book.edit', book_id=book_id))
+
         book.book_name = request.form['name']
-        book.genre = request.form['genre']
+        book.genre = genre
         book.save()
         return redirect(url_for('book.list'))
 
-    return render_template('book_edit.html', book=book)
+    return render_template('book_edit.html', book=book, genres=GENRES)
