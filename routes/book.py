@@ -1,5 +1,6 @@
+
 from flask import Blueprint, render_template, request, redirect, url_for
-from models import Book
+from models import Book, Loan
 
 # Blueprintの作成
 book_bp = Blueprint('book', __name__, url_prefix='/books')
@@ -25,10 +26,10 @@ def list():
 
 @book_bp.route('/add', methods=['GET', 'POST'])
 def add():
-    # POSTで送られてきたデータは登録
     if request.method == 'POST':
         name = request.form['name']
         genre = request.form['genre']
+
         if genre not in GENRES:
             return redirect(url_for('book.add'))
 
@@ -41,17 +42,41 @@ def add():
 @book_bp.route('/edit/<int:book_id>', methods=['GET', 'POST'])
 def edit(book_id):
     book = Book.get_or_none(Book.id == book_id)
+
     if not book:
         return redirect(url_for('book.list'))
 
     if request.method == 'POST':
         genre = request.form['genre']
+
         if genre not in GENRES:
             return redirect(url_for('book.edit', book_id=book_id))
 
         book.book_name = request.form['name']
         book.genre = genre
         book.save()
+
         return redirect(url_for('book.list'))
 
     return render_template('book_edit.html', book=book, genres=GENRES)
+
+
+@book_bp.route('/delete/<int:book_id>', methods=['POST'])
+def delete(book_id):
+    book = Book.get_or_none(Book.id == book_id)
+
+    if not book:
+        return redirect(url_for('book.list'))
+
+    # 貸出履歴のある書籍は削除しない
+    has_history = Loan.select().where(
+        Loan.book_id == book_id
+    ).exists()
+
+    if has_history:
+        return "貸出履歴がある書籍は削除できません。", 409
+
+    # 貸出履歴がない場合のみ削除
+    book.delete_instance()
+
+    return redirect(url_for('book.list'))
