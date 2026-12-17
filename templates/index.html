@@ -21,34 +21,34 @@
     
  <div style="width: 600px; max-width: 95%; margin: 40px 0;">
         <h2>本の累計貸出数 TOP5</h2>
-        {% if labels %}
+        {% if top5_labels %}
             <canvas
                 id="topBooksChart"
-                data-labels='{{ labels | tojson }}'
-                data-counts='{{ counts | tojson }}'>
+                data-labels='{{ top5_labels | tojson }}'
+                data-counts='{{ top5_counts | tojson }}'>
             </canvas>
         {% else %}
             <p>まだ貸出データがありません。</p>
         {% endif %}
     </div>
 
-    {% if labels %}
+    {% if top5_labels %}
     <script>
         {
             const topBooksCtx = document.getElementById('topBooksChart');
-            const bookNames = JSON.parse(topBooksCtx.dataset.labels);
-            const topBookCounts = JSON.parse(topBooksCtx.dataset.counts);
+            const top5BookNames = JSON.parse(topBooksCtx.dataset.labels);
+            const top5Counts = JSON.parse(topBooksCtx.dataset.counts);
 
             // 左の軸ラベルを TOP1-5 にする
-            const rankLabels = bookNames.map((_, index) => `TOP${index + 1}`);
+            const top5RankLabels = top5BookNames.map((_, index) => `TOP${index + 1}`);
 
             new Chart(topBooksCtx, {
                 type: 'bar',
                 data: {
-                    labels: rankLabels,
+                    labels: top5RankLabels,
                     datasets: [{
                         label: '累計貸出数（回）',
-                        data: topBookCounts,
+                        data: top5Counts,
                         // 薄い半透明の塗りつぶし（5色）
                         backgroundColor: [
                             'rgba(255, 99, 132, 0.2)',   // TOP1: ピンク
@@ -87,7 +87,7 @@
                                 size: 13
                             },
                             formatter: function(value, context) {
-                                return bookNames[context.dataIndex];
+                                return top5BookNames[context.dataIndex];
                             }
                         },
                         // マウスを乗せたときに作品名と貸出数を表示
@@ -95,7 +95,7 @@
                             callbacks: {
                                 title: function(items) {
                                     const i = items[0].dataIndex;
-                                    return `${rankLabels[i]}: ${bookNames[i]}`;
+                                    return `${top5RankLabels[i]}: ${top5BookNames[i]}`;
                                 }
                             }
                         }
