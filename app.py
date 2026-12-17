@@ -26,10 +26,10 @@ def index():
     )
 
     rows = list(query.namedtuples())
-    labels = [row.book_name for row in rows]
-    counts = [row.loan_count for row in rows]
+    top5_labels = [row.book_name for row in rows]
+    top5_counts = [row.loan_count for row in rows]
 
     # labels と counts を index.html に渡す
-    return render_template('index.html', labels=labels, counts=counts)
+    return render_template('index.html', top5_labels=top5_labels, top5_counts=top5_counts)
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8080, debug=True)
