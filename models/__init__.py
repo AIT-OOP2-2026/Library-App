@@ -1,14 +1,15 @@
+
 from peewee import SqliteDatabase
 from .db import db
 from .user import User
 from .book import Book
-from .order import Order
+from .loan import Loan
 
 # モデルのリストを定義しておくと、後でまとめて登録しやすくなります
 MODELS = [
     User,
     Book,
-    Order,
+    Loan,
 ]
 
 # データベースの初期化関数
