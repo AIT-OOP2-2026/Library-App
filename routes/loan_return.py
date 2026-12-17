@@ -1,8 +1,14 @@
+
 from flask import Blueprint, render_template, request, redirect, url_for
 from datetime import datetime, timedelta
-from models import Loan, User, Product
+from models import Loan, User, Book
 
-loan_return_bp = Blueprint('loan_return', __name__, url_prefix='/loan_return')
+# Blueprintの作成
+loan_return_bp = Blueprint(
+    'loan_return',
+    __name__,
+    url_prefix='/loan_return'
+)
 
 
 @loan_return_bp.route('/', methods=['GET', 'POST'])
@@ -12,14 +18,19 @@ def manage():
     if request.method == 'POST':
         user_id = request.form['user_id']
         book_id = int(request.form['book_id'])
-        action = request.form['action']  # 'loan'（貸出）または 'return'（返却）
+        action = request.form['action']
 
         if action == 'loan':
-            # 貸出期間を自動設定（例：今日 〜 2週間後）
+            # 貸出期間を14日間に設定
             today = datetime.now()
             due_date = today + timedelta(days=14)
-            period_str = f"{today.strftime('%Y/%m/%d')} 〜 {due_date.strftime('%Y/%m/%d')}"
 
+            period_str = (
+                f"{today.strftime('%Y/%m/%d')} 〜 "
+                f"{due_date.strftime('%Y/%m/%d')}"
+            )
+
+            # 貸出記録を登録
             Loan.create(
                 user_id=user_id,
                 book_id=book_id,
@@ -27,26 +38,33 @@ def manage():
                 loan_period=period_str,
                 returned=False
             )
-            # 登録後、貸出状況一覧画面へ移動して反映を確認
-            return redirect(url_for('loan_return.list'))
-    
+
+            # 貸出状況一覧へ移動
+            return redirect(url_for('kashidashi-list.list'))
+
         elif action == 'return':
-            # 該当ユーザー・該当書籍で「未返却」の貸出記録を検索
+            # 該当ユーザー・書籍の未返却記録を検索
             target_loan = Loan.get_or_none(
                 (Loan.user_id == user_id) &
                 (Loan.book_id == book_id) &
                 (Loan.returned == False)
             )
+
             if target_loan:
+                # 返却済みに更新
                 target_loan.status = '返却済'
                 target_loan.returned = True
                 target_loan.save()
+
+                # 貸出状況一覧へ移動
                 return redirect(url_for('kashidashi-list.list'))
+
             else:
                 message = 'エラー：該当する貸出中の記録が見つかりませんでした。'
 
+    # ユーザー・書籍・貸出中の記録を取得
     users = User.select()
-    products = Product.select()
+    products = Book.select()
     active_loans = Loan.select().where(Loan.returned == False)
 
     return render_template(
