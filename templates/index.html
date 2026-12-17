@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <title>Library-App | 図書館管理システム</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
@@ -16,6 +19,59 @@
         <li><a href="{{ url_for('kashidashi-list.list') }}">貸出状況一覧</a></li>
         <li><a href="{{ url_for('loan_return.manage') }}">貸出・返却管理</a></li>
     </ul>
+
+    <hr>
+
+    <h2>年齢別ジャンル傾向</h2>
+
+    <div style="width: 80%; max-width: 900px;">
+        <canvas id="ageGenreChart"></canvas>
+    </div>
+
+    <script>
+        const chartData = {{ age_genre_data | tojson }};
+
+        const ctx = document.getElementById('ageGenreChart');
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: chartData,
+            options: {
+                responsive: true,
+                scales: {
+                    x: {
+                        stacked: true,
+                        title: {
+                            display: true,
+                            text: 'ジャンル'
+                        }
+                    },
+                    y: {
+                        stacked: true,
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: '貸出数（回）'
+                        },
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                },
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'ジャンル別・年齢層別貸出数'
+                    },
+                    legend: {
+                        position: 'top'
+                    }
+                }
+            }
+        });
+    </script>   
+    </script>
+    
 </body>
 
 </html>
