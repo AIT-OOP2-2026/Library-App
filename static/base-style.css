@@ -37,3 +37,9 @@ th {
 .breadcrumb li:nth-last-child()::after {
   content: "";
 }
+
+.book-name-input {
+  width: 400px;
+  padding: 6px;
+  font-size: 1rem;
+}
