@@ -14,7 +14,7 @@
     </ul>
 
     <form action="{{ url_for('book.edit', book_id=book.id) }}" method="post">
-        <label>書籍名: <input type="text" name="name" value="{{ book.book_name }}" required></label><br>
+        <label>書籍名: <input type="text"  name="name" class="book-name-input" value="{{ book.book_name }}" required></label><br>
         <p>書籍ID: {{ book.id }}</p> 
         <label>ジャンル: 
             <select name="genre" required>

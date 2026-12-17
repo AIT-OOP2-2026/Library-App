@@ -14,7 +14,7 @@
     </ul>
 
     <form action="{{ url_for('book.add') }}" method="post">
-        <label>書籍名: <input type="text" name="name" required></label><br>
+        <label>書籍名: <input type="text" name="name" class="book-name-input" required></label><br>
         <label>ジャンル: 
             <select name="genre" required>
                 <option value="" disabled selected>選択してください</option>
