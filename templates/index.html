@@ -5,9 +5,8 @@
     <meta charset="UTF-8">
     <title>Library-App | 図書館管理システム</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
-
-    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
 </head>
 
 <body>
@@ -22,6 +21,7 @@
 
     <hr>
 
+    <!-- 年齢別ジャンル傾向 -->
     <h2>年齢別ジャンル傾向</h2>
 
     <div style="width: 80%; max-width: 900px;">
@@ -29,13 +29,14 @@
     </div>
 
     <script>
-        const chartData = {{ age_genre_data | tojson }};
+        {
+            const ageGenreData = {{ age_genre_data | tojson
+        }};
+        const ageGenreCtx = document.getElementById('ageGenreChart');
 
-        const ctx = document.getElementById('ageGenreChart');
-
-        new Chart(ctx, {
+        new Chart(ageGenreCtx, {
             type: 'bar',
-            data: chartData,
+            data: ageGenreData,
             options: {
                 responsive: true,
                 scales: {
@@ -69,9 +70,108 @@
                 }
             }
         });
-    </script>   
+        }
     </script>
-    
+
+    <!-- 本の累計貸出数TOP5 -->
+    <div style="width: 600px; max-width: 95%; margin: 40px 0;">
+        <h2>本の累計貸出数 TOP5</h2>
+        {% if top5_labels %}
+        <canvas id="topBooksChart" data-labels='{{ top5_labels | tojson }}' data-counts='{{ top5_counts | tojson }}'>
+        </canvas>
+        {% else %}
+        <p>まだ貸出データがありません。</p>
+        {% endif %}
+    </div>
+
+    {% if top5_labels %}
+    <script>
+        {
+            const topBooksCtx = document.getElementById('topBooksChart');
+            const top5BookNames = JSON.parse(topBooksCtx.dataset.labels);
+            const top5Counts = JSON.parse(topBooksCtx.dataset.counts);
+
+            const top5RankLabels = top5BookNames.map((_, index) => `TOP${index + 1}`);
+
+            new Chart(topBooksCtx, {
+                type: 'bar',
+                data: {
+                    labels: top5RankLabels,
+                    datasets: [{
+                        label: '累計貸出数（回）',
+                        data: top5Counts,
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.2)',
+                            'rgba(255, 159, 64, 0.2)',
+                            'rgba(255, 205, 86, 0.2)',
+                            'rgba(75, 192, 192, 0.2)',
+                            'rgba(54, 162, 235, 0.2)'
+                        ],
+                        borderColor: [
+                            'rgba(255, 99, 132, 1)',
+                            'rgba(255, 159, 64, 1)',
+                            'rgba(255, 205, 86, 1)',
+                            'rgba(75, 192, 192, 1)',
+                            'rgba(54, 162, 235, 1)'
+                        ],
+                        borderWidth: 1.5
+                    }]
+                },
+                plugins: [ChartDataLabels],
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        datalabels: {
+                            color: '#444444',
+                            anchor: 'start',
+                            align: 'right',
+                            offset: 8,
+                            font: {
+                                weight: 'bold',
+                                size: 13
+                            },
+                            formatter: function (value, context) {
+                                return top5BookNames[context.dataIndex];
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: function (items) {
+                                    const i = items[0].dataIndex;
+                                    return `${top5RankLabels[i]}: ${top5BookNames[i]}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            },
+                            title: {
+                                display: true,
+                                text: '貸出数（回）'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+    {% endif %}
+
+    <!-- 月別貸出数の折れ線グラフ -->
+    <div style="width: 600px; max-width: 95%; margin: 40px 0;">
+        <h2>月別貸出数（直近6か月）</h2>
+        <canvas id="monthlyLoansChart"></canvas>
+    </div>
+
+    <script src="{{ url_for('static', filename='stats_monthly_loans.js') }}"></script>
 </body>
 
 </html>
