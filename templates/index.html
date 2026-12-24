@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 
@@ -18,8 +19,9 @@
         <li><a href="{{ url_for('kashidashi-list.list') }}">貸出状況一覧</a></li>
         <li><a href="{{ url_for('loan_return.manage') }}">貸出・返却管理</a></li>
     </ul>
-    
- <div style="width: 600px; max-width: 95%; margin: 40px 0;">
+
+    <!-- 本の累計貸出数TOP5 -->
+    <div style="width: 600px; max-width: 95%; margin: 40px 0;">
         <h2>本の累計貸出数 TOP5</h2>
         {% if top5_labels %}
             <canvas
@@ -39,7 +41,6 @@
             const top5BookNames = JSON.parse(topBooksCtx.dataset.labels);
             const top5Counts = JSON.parse(topBooksCtx.dataset.counts);
 
-            // 左の軸ラベルを TOP1-5 にする
             const top5RankLabels = top5BookNames.map((_, index) => `TOP${index + 1}`);
 
             new Chart(topBooksCtx, {
@@ -49,15 +50,13 @@
                     datasets: [{
                         label: '累計貸出数（回）',
                         data: top5Counts,
-                        // 薄い半透明の塗りつぶし（5色）
                         backgroundColor: [
-                            'rgba(255, 99, 132, 0.2)',   // TOP1: ピンク
-                            'rgba(255, 159, 64, 0.2)',   // TOP2: オレンジ
-                            'rgba(255, 205, 86, 0.2)',   // TOP3: イエロー
-                            'rgba(75, 192, 192, 0.2)',   // TOP4: ミントグリーン
-                            'rgba(54, 162, 235, 0.2)'    // TOP5: ブルー
+                            'rgba(255, 99, 132, 0.2)',
+                            'rgba(255, 159, 64, 0.2)',
+                            'rgba(255, 205, 86, 0.2)',
+                            'rgba(75, 192, 192, 0.2)',
+                            'rgba(54, 162, 235, 0.2)'
                         ],
-                        // 枠線（5色）
                         borderColor: [
                             'rgba(255, 99, 132, 1)',
                             'rgba(255, 159, 64, 1)',
@@ -68,7 +67,7 @@
                         borderWidth: 1.5
                     }]
                 },
-                plugins: [ChartDataLabels], // プラグインを有効化
+                plugins: [ChartDataLabels],
                 options: {
                     indexAxis: 'y',
                     responsive: true,
@@ -76,9 +75,8 @@
                         legend: {
                             display: false
                         },
-                        // 棒の中に作品名を表示する設定
                         datalabels: {
-                            color: '#444444', // 薄い背景に合わせて濃いグレーに変更
+                            color: '#444444',
                             anchor: 'start',
                             align: 'right',
                             offset: 8,
@@ -90,7 +88,6 @@
                                 return top5BookNames[context.dataIndex];
                             }
                         },
-                        // マウスを乗せたときに作品名と貸出数を表示
                         tooltip: {
                             callbacks: {
                                 title: function(items) {
@@ -118,6 +115,13 @@
     </script>
     {% endif %}
 
+    <!-- 月別貸出数の折れ線グラフ -->
+    <div style="width: 600px; max-width: 95%; margin: 40px 0;">
+        <h2>月別貸出数（直近6か月）</h2>
+        <canvas id="monthlyLoansChart"></canvas>
+    </div>
+
+    <script src="{{ url_for('static', filename='stats_monthly_loans.js') }}"></script>
 </body>
 
 </html>
